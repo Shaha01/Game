@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+  <title>Тише</title>
+  <meta name="description" content="Браузерная игра про рой пчёл, который поселился в приёмной полицейского участка. Наполни соты до рассвета и не разбуди дежурного.">
+  <meta name="theme-color" content="#1a0b08">
+  <link rel="icon" href="./icon.svg" type="image/svg+xml">
+</head>
+<body>
+  <canvas id="view" aria-label="Приёмная участка ночью"></canvas>
+  <div id="led" hidden></div>
+  <div id="tickets" aria-hidden="true"></div>
+  <p id="hint" role="status"></p>
+
+  <div id="load"><span id="loadn">0</span></div>
+
+  <main id="menu" class="screen" hidden>
+    <h1 class="sr">Тише</h1>
+    <div class="menu__body">
+      <p class="menu__lead">Рой поселился в приёмной полицейского участка. До рассвета надо наполнить соты. Посетители приносят сладкое, но каждый из них чем-нибудь шумит, а шум сбивает пчёл на пол.</p>
+      <div class="menu__go">
+        <button id="start" class="ticket" type="button">Начать ночь</button>
+        <p id="best" class="menu__best"></p>
+      </div>
+      <dl class="keys">
+        <div><dt>Веди</dt><dd>Рой летит за курсором или пальцем. Над сладким пчёлы сами берут нектар и несут в соты.</dd></div>
+        <div><dt>Сожми</dt><dd>Зажми кнопку мыши или пробел. Плотный ком держит шум, выключает технику и жалит.</dd></div>
+        <div><dt>Подбери</dt><dd>Упавшие пчёлы ждут на полу несколько секунд. Пролети над ними, и они встанут.</dd></div>
+      </dl>
+    </div>
+    <footer class="footer">
+      <a class="credit" href="https://shaha01.github.io/Shakhriyor/" target="_blank" rel="noopener">
+        <span class="credit__label">Дизайн и разработка</span>
+        <span class="credit__name">Abrorov Shahriyor</span>
+        <span class="credit__stripes" aria-hidden="true"><i></i><i></i><i></i></span>
+      </a>
+      <span>© <span id="year">2026</span> SHA · Тише</span>
+    </footer>
+  </main>
+
+  <section id="vote" hidden aria-label="Рой решает">
+    <div class="ballot" id="va"><b></b><span></span><i>0</i></div>
+    <div class="ballot" id="vb"><b></b><span></span><i>0</i></div>
+  </section>
+
+  <section id="over" class="screen" hidden>
+    <div class="slip">
+      <h2 id="oh"></h2>
+      <p id="op"></p>
+      <table id="ot"></table>
+      <button id="again" class="ticket ticket--dark" type="button">Ещё одна ночь</button>
+      <button id="tomenu" class="plain" type="button">В меню</button>
+    </div>
+  </section>
+
+  <section id="pause" class="screen" hidden>
+    <div class="slip slip--small">
+      <h2>Пауза</h2>
+      <button id="resume" class="ticket ticket--dark" type="button">Продолжить</button>
+      <button id="quit" class="plain" type="button">Выйти в меню</button>
+    </div>
+  </section>
+
+  <div id="tools" hidden>
+    <button id="bp" type="button" aria-label="Пауза">II</button>
+    <button id="bm" type="button" aria-label="Звук">♪</button>
+  </div>
+  <button id="squeeze" type="button" hidden>Сжать рой</button>
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
